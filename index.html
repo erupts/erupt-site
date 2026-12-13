@@ -85,12 +85,15 @@ public class Simple extends BaseModel {
         <ul>
             <li>Tables, forms, search, Excel import and export, and attachments, derived from the model.</li>
             <li>Users, roles, menus and permissions.</li>
+            <li>In-page feedback (erupt-feedback): users point at a button, column or field on any admin page and
+                leave feedback that carries its model, field and record.</li>
             <li>Relational databases through JPA (MySQL, PostgreSQL, Oracle, SQL Server) and connectors for
                 MongoDB, Elasticsearch, Redis, LDAP, Kubernetes and S3.</li>
             <li>On the JVM: Spring Boot, Solon, Quarkus, Micronaut, Vert.x, Ktor or a servlet container, in Java
                 or Kotlin.</li>
             <li>Other languages through erupt-sdk: Python, Go, TypeScript, PHP, .NET, Rust, Ruby and Swift.</li>
-            <li>LLM integration, a workflow engine, semantic analytics and multi-tenancy as separate modules.</li>
+            <li>LLM integration, a workflow engine, semantic analytics, multi-tenancy and identity and access
+                management (MFA, passkeys, directory sync, SCIM, field and row permissions) as separate modules.</li>
         </ul>
         <h2>Links</h2>
         <ul>
@@ -349,6 +352,7 @@ public class Simple extends BaseModel {
 <script src="page/ai-dev/ai-dev.js"></script>
 <script src="page/ai-staff/ai-staff.js"></script>
 <script src="page/tenant/tenant.js"></script>
+<script src="page/iam/iam.js"></script>
 <script src="page/atlas/atlas.js"></script>
 <script src="page/config/config.js"></script>
 <script src="page/designer/designer.js"></script>

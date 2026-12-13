@@ -40,7 +40,8 @@ var app = angular.module('app', [
             {k: 'atlas', r: '/atlas', c: TOOL}, {k: 'designer', r: '/designer', c: TOOL}, {k: 'sso', r: '/sso', c: TOOL}]
     }, {
         t: 'nav.grp.biz', items: [
-            {k: 'flow', r: '/flow', b: 'PRO', c: BIZ}, {k: 'cube', r: '/cube', b: 'PRO', c: BIZ}, {k: 'tenant', r: '/tenant', b: 'PRO', c: BIZ}]
+            {k: 'flow', r: '/flow', b: 'PRO', c: BIZ}, {k: 'cube', r: '/cube', b: 'PRO', c: BIZ}, {k: 'tenant', r: '/tenant', b: 'PRO', c: BIZ},
+            {k: 'iam', r: '/iam', b: 'PRO', c: BIZ}]
     }];
     $rootScope.productRoutes = [].concat.apply(['/pro'], $rootScope.productGroups.map(function (g) {
         return g.items.map(function (p) { return p.r; });
@@ -141,6 +142,11 @@ var app = angular.module('app', [
         templateUrl: function (attr) {
             toTemplate();
             return "page/tenant/tenant.html";
+        }
+    }).when('/iam', {
+        templateUrl: function (attr) {
+            toTemplate();
+            return "page/iam/iam.html";
         }
     }).when('/atlas', {
         templateUrl: function (attr) {

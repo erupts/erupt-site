@@ -191,7 +191,7 @@ app.controller("home", function ($scope, $rootScope, $timeout, $interval, $sce, 
     var Y = [44, 132, 220, 308, 396];
     $scope.sysL = [
         {n: 'Admin UI', d: 'table · form · 30+ fields', c: '#4FC8EC'},
-        {n: '9 Views', d: 'gantt · board · map', c: '#93D655'},
+        {n: '11 Views', d: 'sheet · matrix · board', c: '#93D655'},
         {n: 'Search', d: 'filter · sort · page', c: '#BCA0F2'},
         {n: 'Excel I/O', d: 'import · export', c: '#4FC8EC'},
         {n: 'i18n', d: 'zh · en · ja · …', c: '#93D655'}
@@ -254,7 +254,7 @@ app.controller("home", function ($scope, $rootScope, $timeout, $interval, $sce, 
             {n: 'webhook', d: 'event webhooks'}, {n: 'config', d: 'runtime settings', h: '#!/config'}, {n: 'file-center', d: 'files · S3 · SFTP'},
             {n: 'terminal', d: 'web shell'}, {n: 'remote', d: 'VNC · SSH'}, {n: 'magic-api', d: 'runtime APIs'},
             {n: 'designer', d: 'form designer', h: '#!/designer'}, {n: 'generator', d: 'code generator'}, {n: 'atlas', d: 'model atlas', h: '#!/atlas'},
-            {n: 'template', d: 'custom pages'}]
+            {n: 'template', d: 'custom pages'}, {n: 'feedback', d: 'point at the page · leave feedback'}]
     }, {
         t: 'Platform', m: [
             {n: 'cloud', d: 'distributed nodes', h: '#!/cloud'}, {n: 'sdk · 9 langs', d: 'polyglot nodes', h: '#!/sdk'},
@@ -264,7 +264,7 @@ app.controller("home", function ($scope, $rootScope, $timeout, $interval, $sce, 
     }, {
         t: 'Pro', pro: true, m: [
             {n: 'flow', d: 'workflow · approval', h: '#!/flow'}, {n: 'saas', d: 'multi-tenant', h: '#!/tenant'},
-            {n: 'cube', d: 'BI · semantic layer', h: '#!/cube'}]
+            {n: 'cube', d: 'BI · semantic layer', h: '#!/cube'}, {n: 'iam', d: 'identity & access', h: '#!/iam'}]
     }];
     $scope.modsTotal = $scope.modGroups.reduce(function (n, g) { return n + g.m.length; }, 0);
 

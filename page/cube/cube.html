@@ -1453,6 +1453,59 @@
         color: rgba(20, 18, 11, .08);
         margin-bottom: 8px;
     }
+
+    /* ── Data Screen (2.5.0) ── */
+    .cscr-shot {
+        padding: 28px 32px;
+        background: rgba(0, 0, 0, .02);
+    }
+
+    .cscr-shot img {
+        display: block;
+        width: 100%;
+        border: 2px solid var(--c-border);
+        box-shadow: var(--c-shadow);
+    }
+
+    .cscr-cap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: var(--c-text2);
+    }
+
+    .cscr-cap b {
+        font-family: var(--c-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        padding: 2px 8px;
+        border: 2px solid var(--c-border);
+        background: var(--c-paper);
+        color: var(--c-text);
+    }
+
+    .cscr-cap b.on {
+        background: var(--c-yellow);
+    }
+
+    .cscr-code {
+        display: block;
+        margin-top: 10px;
+        font-family: var(--c-mono);
+        font-size: 11px;
+        line-height: 1.7;
+        color: var(--c-text);
+        word-break: break-word;
+    }
+
+    @media (max-width: 700px) {
+        .cscr-shot {
+            padding: 20px;
+        }
+    }
 </style>
 
 <div ng-controller="cube" class="cube-page">
@@ -1858,6 +1911,30 @@ public class SqlFunctions {
                 <span style="font-size:1.4em;line-height:1;display:block;margin-bottom:10px">{{f.icon}}</span>
                 <div class="h3">{{f.name}}</div>
                 <p class="sub">{{f.desc}}</p>
+            </div>
+        </div>
+
+        <!-- Data Screen (2.5.0): a second dashboard type, free-placed on a fixed canvas -->
+        <div class="r g-bg" style="padding:24px 48px;text-align:center">
+            <span class="tag tag-y" style="margin-bottom:8px">DATA SCREEN · 2.5.0</span>
+            <p class="h3" style="font-size:20px;margin:6px 0 8px">{{'cube.screen.title' | i18n}}</p>
+            <p class="sub" style="margin:0 auto;max-width:64ch">{{'cube.screen.desc' | i18n}}</p>
+        </div>
+        <div class="r g2">
+            <div class="c cscr-shot no-bb">
+                <div class="cscr-cap"><b>DASHBOARD</b>{{'cube.screen.cap.dash' | i18n}}</div>
+                <img alt="Erupt Cube dashboard" loading="lazy" src="images/cube/dashboard.png">
+            </div>
+            <div class="c cscr-shot no-bb">
+                <div class="cscr-cap"><b class="on">SCREEN</b>{{'cube.screen.cap.screen' | i18n}}</div>
+                <img alt="Erupt Cube data screen" loading="lazy" src="images/cube/data-screen.png">
+            </div>
+        </div>
+        <div class="r g4">
+            <div class="c no-bb" ng-repeat="f in screenFeatures">
+                <div class="h3">{{f.name}}</div>
+                <p class="sub">{{f.desc}}</p>
+                <code class="cscr-code">{{f.code}}</code>
             </div>
         </div>
 

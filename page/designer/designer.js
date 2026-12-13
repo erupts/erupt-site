@@ -38,4 +38,9 @@ app.controller("designer", function ($scope, i18nService) {
     $scope.storePoints = ['🗄', '⬇', '➕', '💾'].map(function (icon, i) {
         return {icon: icon, title: t('dsn.store.p' + (i + 1) + '.t'), desc: t('dsn.store.p' + (i + 1) + '.p')};
     });
+
+    // §6b extend mode points
+    $scope.extPoints = ['🔒', '🗄', '🔢', '☕'].map(function (icon, i) {
+        return {icon: icon, title: t('dsn.ext.p' + (i + 1) + '.t'), desc: t('dsn.ext.p' + (i + 1) + '.p')};
+    });
 });

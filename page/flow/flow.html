@@ -870,7 +870,29 @@
         text-transform: uppercase;
         margin: 3px 4px 3px 0;
     }
+    /* ── §05 What's new in 2.5.0 ── */
+    .f25-lab { font-family: var(--c-mono); font-size: 10px; color: var(--c-text-muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+    .f25-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .f25-chip { font-family: var(--c-mono); font-size: 11px; font-weight: 700; padding: 3px 9px; border: 2px solid var(--c-border); background: var(--c-paper); }
+    .f25-chip.f-cy { background: var(--c-cyan); }
+    .f25-chip.f-gr { background: var(--c-green); }
+    .f25-chip.f-pu { background: var(--c-purple); }
+    .f25-chip.f-ye { background: var(--c-yellow); }
+    .f25-kv { display: grid; grid-template-columns: auto 1fr; border: 1px solid var(--c-border); font-size: 12.5px; }
+    .f25-kv > * { padding: 8px 10px; border-bottom: 1px solid rgba(20, 18, 11, .15); }
+    .f25-kv > code { font-family: var(--c-mono); font-size: 11px; font-weight: 700; border-right: 1px solid rgba(20, 18, 11, .15); background: #fafafa; color: var(--c-text); white-space: nowrap; }
+    .f25-kv > :nth-last-child(-n+2) { border-bottom: 0; }
+    .f25-pts { margin: 0; padding: 0; list-style: none; }
+    .f25-pts li { font-size: 12.5px; line-height: 1.6; color: var(--c-text2); padding: 7px 0 7px 16px; position: relative; border-bottom: 1px dashed rgba(20, 18, 11, .2); }
+    .f25-pts li:last-child { border-bottom: 0; }
+    .f25-pts li::before { content: ""; position: absolute; left: 0; top: 14px; width: 7px; height: 7px; background: var(--c-brand); border: 1.5px solid var(--c-border); }
+    .f25-shot { padding: 32px 40px; background: rgba(0, 0, 0, .02); }
+    .f25-shot img { display: block; width: 100%; border: 2px solid var(--c-border); box-shadow: var(--c-shadow); }
+    .f25-cap { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 12.5px; color: var(--c-text2); }
+    .f25-cap b { font-family: var(--c-mono); font-size: 11px; color: var(--c-text); margin-right: 4px; }
+
     @media (max-width: 700px) {
+        .fr .r.reveal.f25-shot { padding: 20px !important; }
         /* Hero */
         .flow-hero-row { flex-direction: column !important; min-height: 0 !important; }
         .flow-hero-right { display: none !important; }
@@ -1490,6 +1512,93 @@ private Integer rating;</code></pre>
                     <div class="ac-lab">Analytics</div>
                     <b>flow report</b>SQL · BI · Charts
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- §05 NEW IN 2.5.0 -->
+    <div class="r g-bg ticks g2">
+        <div class="c" style="padding:32px 40px">
+            <div style="font-family:monospace; font-size:11px; color:var(--c-text-muted); letter-spacing:.12em; margin-bottom:10px">05 · NEW IN 2.5.0</div>
+            <div class="h2">{{'flow.v25.title' | i18n}}</div>
+        </div>
+        <div class="c" style="padding:32px 40px; display:flex; align-items:center">
+            <div class="sub">{{'flow.v25.desc' | i18n}}</div>
+        </div>
+    </div>
+
+    <div class="r g3">
+        <div class="c reveal" style="padding:28px 32px">
+            <div class="f25-lab">01 · Maker-checker</div>
+            <div class="h3" style="margin-bottom:10px">{{'flow.v25.table.title' | i18n}}</div>
+            <div class="sub" style="font-size:13px; margin-bottom:16px">{{'flow.v25.table.desc' | i18n}}</div>
+            <div class="f25-chips">
+                <span class="f25-chip f-gr">ADD</span>
+                <span class="f25-chip f-cy">EDIT</span>
+                <span class="f25-chip f-pu">DELETE</span>
+            </div>
+            <div class="f25-kv">
+                <code>BEFORE</code><span>{{'flow.v25.table.before' | i18n}}</span>
+                <code>AFTER_APPROVAL</code><span>{{'flow.v25.table.after' | i18n}}</span>
+            </div>
+        </div>
+        <div class="c reveal" style="padding:28px 32px">
+            <div class="f25-lab">02 · Simulate</div>
+            <div class="h3" style="margin-bottom:10px">{{'flow.v25.sim.title' | i18n}}</div>
+            <div class="sub" style="font-size:13px; margin-bottom:16px">{{'flow.v25.sim.desc' | i18n}}</div>
+            <div class="f25-kv">
+                <code>FINISH</code><span>{{'flow.v25.sim.finish' | i18n}}</span>
+                <code>TERMINATED</code><span>{{'flow.v25.sim.terminated' | i18n}}</span>
+                <code>PENDING</code><span>{{'flow.v25.sim.pending' | i18n}}</span>
+            </div>
+        </div>
+        <div class="c reveal" style="padding:28px 32px">
+            <div class="f25-lab">03 · Timeout</div>
+            <div class="h3" style="margin-bottom:10px">{{'flow.v25.timeout.title' | i18n}}</div>
+            <ul class="f25-pts">
+                <li>{{'flow.v25.timeout.p1' | i18n}}</li>
+                <li>{{'flow.v25.timeout.p2' | i18n}}</li>
+                <li>{{'flow.v25.timeout.p3' | i18n}}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="r reveal f25-shot">
+        <div class="f25-lab">04 · Approval Center</div>
+        <div class="h3" style="margin-bottom:6px">{{'flow.v25.center.title' | i18n}}</div>
+        <div class="sub" style="font-size:13px; margin-bottom:20px">{{'flow.v25.center.desc' | i18n}}</div>
+        <img alt="Erupt Flow Approval Center" loading="lazy" src="images/flow/approval-center.png">
+        <div class="f25-cap">
+            <span><b>⌕</b>{{'flow.v25.center.f1' | i18n}}</span>
+            <span><b>☑</b>{{'flow.v25.center.f2' | i18n}}</span>
+            <span><b>⏱</b>{{'flow.v25.center.f3' | i18n}}</span>
+            <span><b>J / K</b>{{'flow.v25.center.f4' | i18n}}</span>
+        </div>
+    </div>
+
+    <div class="r g2">
+        <div class="c reveal" style="padding:28px 32px">
+            <div class="f25-lab">05 · Efficiency</div>
+            <div class="h3" style="margin-bottom:10px">{{'flow.v25.metrics.title' | i18n}}</div>
+            <div class="sub" style="font-size:13px; margin-bottom:16px">{{'flow.v25.metrics.desc' | i18n}}</div>
+            <div class="f25-chips" style="margin-bottom:0">
+                <span class="f25-chip f-ye">Avg Handling Hours</span>
+                <span class="f25-chip">Approval Rate</span>
+                <span class="f25-chip">Timeout Rate</span>
+                <span class="f25-chip f-ye">Avg Duration Hours</span>
+                <span class="f25-chip">Finish Rate</span>
+                <span class="f25-chip">Reject Rate</span>
+            </div>
+        </div>
+        <div class="c reveal" style="padding:28px 32px">
+            <div class="f25-lab">06 · AI Tools</div>
+            <div class="h3" style="margin-bottom:10px">{{'flow.v25.ai.title' | i18n}}</div>
+            <div class="sub" style="font-size:13px; margin-bottom:16px">{{'flow.v25.ai.desc' | i18n}}</div>
+            <div class="f25-kv">
+                <code>flowMyTasks</code><span>{{'flow.v25.ai.t1' | i18n}}</span>
+                <code>flowInstanceDetail</code><span>{{'flow.v25.ai.t2' | i18n}}</span>
+                <code>flowApprove</code><span>{{'flow.v25.ai.t3' | i18n}}</span>
+                <code>flowReject</code><span>{{'flow.v25.ai.t4' | i18n}}</span>
             </div>
         </div>
     </div>

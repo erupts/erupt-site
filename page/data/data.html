@@ -887,6 +887,9 @@
     }
 
     <span class="kw">public void</span> addData(EruptModel model, Object data) { <span class="cm">/* ... */</span> }
+
+    <span class="cm">// 2.5.0+ optional: one round trip instead of N</span>
+    <span class="kw">public</span> List&lt;Object&gt; findDataByIds(EruptModel model, Collection&lt;?&gt; ids) { <span class="cm">/* ... */</span> }
 }
 
 <span class="cm">// model side — one annotation switches the data source</span>

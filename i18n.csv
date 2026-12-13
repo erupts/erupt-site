@@ -439,9 +439,21 @@ cube.viz.f3.desc,拖动卡片边角即可调整大小，按需分配各图表的
 cube.viz.f4.name,所见即所得,WYSIWYG
 cube.viz.f4.desc,编辑模式与预览模式实时同步，调整即见效果，无需刷新,Edit and preview are always in sync — what you build is what users see
 cube.viz.f5.name,多图表类型,Rich Chart Types
-cube.viz.f5.desc,柱状图、折线图、饼图、散点图、KPI、地图等多种图表类型开箱即用,"Bar, line, pie, scatter, KPI, map and more — pick the right chart for any data shape"
+cube.viz.f5.desc,柱状图、折线图、饼图、KPI、地图，以及 2.5.0 新增的排行榜、翻牌器、指标卡组与水球图，开箱即用,"Bar, line, pie, KPI and map, plus the ranking, flip counter, KPI group and liquid chart new in 2.5.0 — all built in"
 cube.viz.f6.name,多维过滤器,Multi-dim Filters
 cube.viz.f6.desc,下拉、日期范围、数值区间等多种过滤器，支持联动过滤,"Dropdown, date range, numeric range filters with cross-chart linkage"
+cube.screen.title,数据大屏：自由摆放的墙面大屏,"Data Screen: free-placed, made for the wall"
+cube.screen.desc,"仪表盘新增「数据大屏」类型：一块固定设计分辨率的画布，按显示器等比缩放，报表与装饰组件自由摆放、可重叠，适合指挥中心与展厅的墙面大屏。与仪表盘同一实体、同一套草稿 / 发布流程。","Dashboards gain a Data Screen type: a canvas at a fixed design resolution, scaled to the display, with reports and decorations placed freely and overlapping — for control-room and showroom walls. Same entity and the same draft / publish workflow as a dashboard."
+cube.screen.cap.dash,栅格排布，卡片自动对齐,"On the grid, cards auto-aligned"
+cube.screen.cap.screen,自由画布，按显示器缩放,"Free canvas, scaled to the display"
+cube.screen.f1.name,固定分辨率画布,Fixed-resolution Canvas
+cube.screen.f1.desc,"默认 1920 × 1080，可选保持比例整屏可见、铺满宽度或拉伸铺满；可上传背景图。","1920 × 1080 by default; fit the whole screen, fill the width or stretch, over an optional background image."
+cube.screen.f2.name,专业编辑器,A Real Editor
+cube.screen.f2.desc,"拖拽、缩放、旋转与吸附，图层面板可锁定和隐藏，对齐分布、标尺参考线、撤销重做与快捷键。","Drag, resize, rotate and snap; a layer panel to lock and hide; align and distribute, rulers and guides, undo / redo and shortcuts."
+cube.screen.f3.name,装饰组件,Decorations
+cube.screen.f3.desc,"除图表外还可放置文字、图片、边框、装饰线、时钟、网页与视频等不读数据的组件。","Besides charts: text, image, border, divider, clock, web page and video widgets that read no data."
+cube.screen.f4.name,统一外观,One Look
+cube.screen.f4.desc,"一种强调色贯穿舞台装饰，五套图表配色、四种标题栏布局与十余种面板样式，数字随刷新滚动到新值。","One accent color across the stage, five chart palettes, four title-bar layouts and a dozen panel styles; figures roll to each new value."
 cube.db.title,广泛的数据库支持,Broad Database Support
 cube.db.desc,无论是 OLAP 大数据仓库、传统关系型数据库、国产数据库还是云原生数仓，Erupt Cube 均可直接接入，无需额外适配。,"Whether OLAP warehouses, traditional RDBMS, domestic databases, or cloud-native DWs — Erupt Cube connects directly with no extra adapters."
 cube.cta.title,准备好构建语义模型了吗？,Ready to Build Your Semantic Model?
@@ -628,6 +640,15 @@ pro.card.cube.f2,注解（主）+ 可视化建模（辅）,Annotation-first + vi
 pro.card.cube.f3,OLAP / OLTP / 国产 / 云数仓,OLAP / OLTP / domestic / cloud warehouses
 pro.card.cube.f4,权限继承 Erupt UPMS,Inherits Erupt UPMS permissions
 pro.card.cube.demo,"演示账号 <span class=""k"">cube</span> / 密码 <span class=""k"">cube</span>","Demo: <span class=""k"">cube</span> / <span class=""k"">cube</span>"
+pro.card.iam.title,身份与访问 IAM,Identity & Access (IAM)
+pro.card.iam.sub,"在开源 erupt-upms 之上加一层身份与访问治理：登录安全、目录同步、细粒度权限与授权审查，全部在后台配置，不改业务代码。","An identity and access layer over the open-source erupt-upms: sign-in security, directory sync, fine-grained permissions and access review — all configured in the admin, no business code changed."
+pro.card.iam.price,联系询价,Ask us
+pro.card.iam.f1,"安全策略：密码策略、登录风控、会话上限、强制 MFA","Security policy: passwords, sign-in risk, session caps, enforced MFA"
+pro.card.iam.f2,通行密钥 Passkeys 免密登录,Passwordless sign-in with passkeys
+pro.card.iam.f3,"LDAP / AD / 钉钉 / 企业微信 / 飞书目录同步与 SCIM 2.0","Directory sync from LDAP / AD / DingTalk / WeCom / Feishu, and SCIM 2.0"
+pro.card.iam.f4,"按角色的字段权限与数据权限，运行时追加扩展字段","Per-role field and row permissions, and fields added at run time"
+pro.card.iam.f5,权限查看：谁能看到什么、为什么,Access inspector: who sees what and why
+pro.card.iam.f6,分级管理员：管理权按组织与角色划定范围,Delegated admins scoped by organization and role
 pro.cta.doc,文档,Docs
 pro.cta.demo,演示,Demo
 pro.cta.detail,详情 ↗,Detail ↗
@@ -1042,6 +1063,35 @@ flow.designer.desc,"无需编写 @EruptField 注解——在可视化画布上�
 flow.designer.badge1,零代码表单,Zero-code form
 flow.designer.badge2,实时预览,Live preview
 flow.designer.badge3,业务人员可维护,Business-user-friendly
+flow.v25.title,表格增删改，也先走审批,"Table changes, approved first"
+flow.v25.desc,"2.5.0 让普通表格的新增、编辑、删除经由流程审批后才生效，设计器可空跑仿真，审批中心重新绘制，并补上超时、效率指标与 AI 工具。","In 2.5.0 a plain table's add, edit and delete take effect only once a flow approves them; the designer can dry-run a rule, the Approval Center is redrawn, and timeouts, efficiency metrics and AI tools are filled in."
+flow.v25.table.title,表格增删改审批,Table Add / Edit / Delete through Approval
+flow.v25.table.desc,"业务模型不改一行代码、无需 @EruptFlow：在流程配置中勾选要接管的表格操作，审批通过后才生效；待审行被冻结，导入、API 等直接写入会被拒绝。","No code change and no @EruptFlow: tick the table operations a flow takes over and they apply only once approved; a row under approval is frozen, and direct writes by import or API are refused."
+flow.v25.table.before,发起即入库（默认）,Saved at launch (default)
+flow.v25.table.after,审批通过后才写入表,Written to the table once approved
+flow.v25.sim.title,流程仿真,Flow Simulation
+flow.v25.sim.desc,"选择发起人、填写表单值，对画布上的规则空跑一遍：不写数据、不发通知、不执行回调，分支与审批人判定直接调用引擎自身代码。","Pick an initiator, fill in form values and dry-run the rule on the canvas: nothing is written, nobody notified, no callback run — branches and approvers are decided by the engine's own code."
+flow.v25.sim.finish,可以走到结束,Reaches the end
+flow.v25.sim.terminated,会在某个节点异常终止,Terminates at a failing node
+flow.v25.sim.pending,会卡在没有分支满足的网关,Stops at a gateway no branch matches
+flow.v25.timeout.title,审批超时,Approval Timeout
+flow.v25.timeout.p1,从到达节点时开始计时，而不是从发起时,"The clock starts on arrival at the node, not at launch"
+flow.v25.timeout.p2,"超时后节点上所有待办一起自动通过或拒绝，会签、或签、加签、转交都不遗漏","On expiry every pending task of the node is passed or rejected together — counter-sign, or-sign, add-sign and transfers included"
+flow.v25.timeout.p3,"自动拒绝即真正拒绝：实例以 REJECTED 结束并通知发起人","An automatic rejection is a rejection: the instance ends REJECTED and the initiator is told"
+flow.v25.center.title,重新绘制的审批中心,The Approval Center Redrawn
+flow.v25.center.desc,"左侧收件箱按「待办 / 已办 / 抄送我 / 已创建」分标签并显示数量，右侧为信息带、表单、审批记录时间线与操作按钮。","An inbox on the left with Todo / Done / CC Me / Created as tabs, each with its count; on the right a facts band, the form, the approval timeline and the actions."
+flow.v25.center.f1,按单号、表单内容或发起人搜索,"Search by number, form content or initiator"
+flow.v25.center.f2,批量同意或拒绝,Batch approve or reject
+flow.v25.center.f3,待办显示已等待时长,Each to-do shows how long it has waited
+flow.v25.center.f4,快捷键在列表中移动,Walk the list with shortcuts
+flow.v25.metrics.title,效率指标,Efficiency Metrics
+flow.v25.metrics.desc,"自带的流程实例与审批任务 Cube 新增处理时长、通过率、超时率等指标：按节点分组即流程瓶颈，按处理人分组即个人效率。","The built-in instance and approval-task cubes gain handling time, approval rate, timeout rate and more: grouped by node they show the bottleneck of a flow, by assignee the pace of a person."
+flow.v25.ai.title,审批也能交给 AI 助手,Approvals Through the AI Assistant
+flow.v25.ai.desc,"配合 erupt-ai，助手可代当前用户查看待办、读取实例并做出决定；权限仍在审批接口处校验，@Power(ai = false) 的表单不对 AI 开放。","With erupt-ai the assistant reads to-dos and instances and decides them for the current user; permissions are still checked by the approval endpoints, and a form with @Power(ai = false) stays closed to it."
+flow.v25.ai.t1,列出待办 / 已办 / 抄送 / 我发起的,"Lists to-dos, done, copied and launched"
+flow.v25.ai.t2,读取实例状态、逐节点进度与表单,"Reads an instance: status, progress by node, form"
+flow.v25.ai.t3,同意一个审批任务，可附意见,"Agrees to a task, with an optional comment"
+flow.v25.ai.t4,拒绝一个审批任务，必须填写理由,"Refuses a task, a reason required"
 home.v2.out.designer.h,可视化表单设计器,Visual Form Designer
 home.v2.out.designer.p,拖拽组件设计表单字段，无需编写 @EruptField 注解，实时预览，业务人员可独立维护。,Drag-and-drop form design — no @EruptField code needed, live preview, maintainable by business users.
 home.v2.hub.badge,ONE FILE,ONE FILE
@@ -1119,7 +1169,7 @@ data.m.custom.desc,实现 IEruptDataService 接口并注册，任何存储、任
 data.ext.title,三步扩展一个新数据源,Extend a New Data Source in 3 Steps
 data.ext.sub,数据源不是枚举出来的，而是接口定义出来的——内置的 13 个模块也是用同样的方式实现的。,"Data sources aren't a hard-coded list — they're defined by an interface. The 13 built-in modules are implemented exactly the same way."
 data.ext.p1.title,实现接口,Implement
-data.ext.p1.desc,补齐查询、新增、编辑、删除等方法，批量操作与能力声明均有默认实现。,"Fill in query, add, edit and delete; batch operations and capability declaration have default implementations."
+data.ext.p1.desc,"补齐查询、新增、编辑、删除等方法，批量操作与能力声明均有默认实现；2.5.0 起可重写 findDataByIds，一次取回多条记录。","Fill in query, add, edit and delete; batch operations and capability declaration have default implementations. As of 2.5.0, override findDataByIds to fetch many records in one round trip."
 data.ext.p2.title,注册到,Register with
 data.ext.p2.desc,为实现类注册一个数据源名称，注册后即可被任意模型引用。,"Register the implementation under a data-source name, then any model can reference it."
 data.ext.p3.title,模型声明,Annotate with
@@ -1635,6 +1685,169 @@ tenant.cta.p2.t,含后续版本,Future versions included
 tenant.cta.p2.p,一次购买持续更新，不限项目数量，可用于商业项目。,"One purchase, ongoing updates, unlimited projects, commercial use allowed."
 tenant.cta.p3.t,禁止二次分发,No redistribution
 tenant.cta.p3.p,源码不得转售或开源；仓库权限开通后不支持退款。,Source may not be resold or open-sourced; no refunds once access is granted.
+nav.iam,🪪 身份与访问 IAM,🪪 Identity & Access IAM
+nav.sub.iam,MFA · 通行密钥 · 目录同步 · 字段与行权限,MFA · passkeys · directory sync · field & row permissions
+iam.hero.tagline,账号安全与权限治理，在后台点几下,"Identity and access governance, configured in the admin"
+iam.hero.sub,在开源 erupt-upms 之上加一层身份与访问治理：密码策略、登录风控、强制 MFA、通行密钥、目录同步、SCIM，以及按角色的字段权限与数据权限——全部在后台页面配置，不改业务代码。,"A governance layer on top of the open-source erupt-upms: password policy, login risk control, enforced MFA, passkeys, directory sync, SCIM, and field and row permissions per role — all configured in admin pages, without touching your code."
+iam.badge.mfa,MFA · 通行密钥,MFA · Passkeys
+iam.badge.perm,字段 · 行权限,Field · row permissions
+iam.badge.code,零业务代码,Zero code changes
+iam.btn.doc,查看文档 →,Documentation →
+iam.hero.chk.black,IP 黑名单,IP blacklist
+iam.hero.chk.time,允许登录时段,Sign-in hours
+iam.hero.chk.region,拒绝地区,Blocked regions
+iam.hero.chk.session,每用户会话上限,Sessions per user
+iam.hero.chk.pwd,密码最长使用天数,Password age
+iam.hero.chk.mfa,强制 MFA / 通行密钥,Enforced MFA / passkey
+iam.hero.ok,全部通过，签发会话,"All checks passed, session issued"
+iam.hero.deny,命中 IP 黑名单,IP blacklist
+iam.menu.title,一个根菜单，八项治理能力,"One root menu, eight governance tools"
+iam.menu.subtitle,引入后左侧出现独立的「身份与访问」菜单；每项能力都是独立菜单，可以分别授权给不同角色。,Adding the module brings its own Identity & Access root menu; every tool is a separate menu you can grant to different roles.
+iam.menu.policy.t,安全策略,Security Policy
+iam.menu.policy.p,密码策略、登录风控、会话与登录、MFA 策略，一张分步表单，保存即生效。,"Password policy, login risk control, sessions and MFA policy in one stepped form, live on save."
+iam.menu.passkey.t,通行密钥,Passkeys
+iam.menu.passkey.p,用设备上的指纹、面容或 PIN 直接登录，无需账号密码；服务端只保存公钥。,"Sign in with the fingerprint, face or PIN on your device, no password; the server keeps only the public key."
+iam.menu.dir.t,目录同步,Directory Sync
+iam.menu.dir.p,LDAP、AD、钉钉、企业微信、飞书的组织与人员定时同步进 erupt，支持试运行。,"Scheduled sync of orgs and people from LDAP, AD, DingTalk, WeCom and Feishu, with a dry run."
+iam.menu.scim.t,SCIM 2.0,SCIM 2.0
+iam.menu.scim.p,Okta、Microsoft Entra ID 等身份提供方直接向 erupt 推送用户与用户组。,"Okta, Microsoft Entra ID and other identity providers push users and groups into erupt."
+iam.menu.model.t,模型配置,Model Config
+iam.menu.model.p,运行时给代码模型加字段；按角色配置字段权限与数据（行）权限，可选的模型是菜单能打开的那些。,"Add fields to code models at run time; set field and row permissions per role, on the models a menu opens."
+iam.menu.inspect.t,权限查看,Access Inspector
+iam.menu.inspect.p,某人到底能看到什么、来自哪个角色；与运行时执行权限的是同一段代码。,"What someone can see and which role grants it, computed by the same code that enforces it."
+iam.menu.admin.t,分级管理员,Delegated Admin
+iam.menu.admin.p,限定管理员只能管哪些组织的用户、只能分配哪些角色。,Limit which orgs' users an admin manages and which roles they may assign.
+iam.menu.row.t,数据权限,Data Permissions
+iam.menu.row.p,按角色限定可见的行：数据范围之外，还能用字段条件或条件表达式收窄。,"Limit the rows a role sees: a data scope, narrowed further by field conditions or an expression."
+iam.sec.title,四步表单，管住每一条登录路径,A four-step form for every sign-in path
+iam.sec.subtitle,每条规则默认关闭，保存后立即生效；密码、MFA、单点登录、通行密钥登录都经过同一组检查。,"Every rule is off by default and takes effect on save; password, MFA, SSO and passkey sign-ins all pass the same checks."
+iam.sec.s1.t,密码策略,Password policy
+iam.sec.s1.p,最小长度与四类字符开关、最长使用天数（到期走修改密码流程）、最近 N 个历史密码不可复用；对自助修改、管理员重置、新增用户和 SCIM 一并生效。,"Minimum length and four character classes, a maximum age (expired passwords go through the change-password flow) and no reuse of the last N; applies to self-service changes, admin resets, new users and SCIM."
+iam.sec.s2.t,登录风控,Login risk control
+iam.sec.s2.p,IP 黑 / 白名单（支持 CIDR）、允许登录时段（可按星期、可跨午夜）、拒绝地区；按 黑名单 → 白名单 → 时段 → 地区 依次判断，在查找账号之前拒绝。,"IP blacklist and whitelist (CIDR), sign-in hours per weekday (across midnight too) and blocked regions; checked blacklist → whitelist → hours → region, before the account is looked up."
+iam.sec.s3.t,会话与登录,Sessions & sign-in
+iam.sec.s3.p,每用户会话上限（设为 1 即单点在线）；会话时长、失败锁定、验证码阈值在运行时覆盖配置文件，改完不用重启。,"A per-user session ceiling (1 means one session at a time); session length, lockout and captcha threshold override the config file at run time, no restart."
+iam.sec.s4.t,MFA 与通行密钥策略,MFA & passkey policy
+iam.sec.s4.p,按角色强制 MFA 或强制通行密钥；未绑定验证器的用户拿不到会话。,Enforce MFA or passkeys for chosen roles; users without an authenticator get no session.
+iam.pk.title,用通行密钥登录，不再需要密码,"Sign in with a passkey, no password"
+iam.pk.subtitle,基于 WebAuthn：签名与指纹 / 面容 / PIN 验证都在设备上完成，一次通行密钥登录同时满足两个因素。,"Built on WebAuthn: signing and the fingerprint, face or PIN check happen on the device, so one passkey sign-in covers both factors."
+iam.pk.p1.t,服务端只存公钥,Only the public key is stored
+iam.pk.p1.p,只接受可发现凭据并要求用户验证；支持 ES256、EdDSA、RS256；每个挑战 5 分钟有效且只能用一次。,"Discoverable credentials with user verification required; ES256, EdDSA and RS256; each challenge is valid for 5 minutes, once."
+iam.pk.p2.t,与密码登录同一套检查,Same checks as a password
+iam.pk.p2.p,账号状态、IP / 时段 / 地区风控、会话上限照常执行；多租户下先由凭据找到所属租户。,"Account status, IP / hours / region rules and session ceilings all apply; with tenants, the credential finds its tenant first."
+iam.pk.p3.t,按角色强制使用,Enforce by role
+iam.pk.p3.p,已有通行密钥的用户只能用它登录；还没有的用户登录后停在添加对话框，直到添加完成。,Users who have a passkey must use it; users without one are held at the add-passkey dialog until they create one.
+iam.pk.p4.t,用户自助管理,Self-service
+iam.pk.p4.p,用户在个人菜单里添加、删除自己的通行密钥；设备丢失时由管理员删除。,Users add and remove their own passkeys from the user menu; an admin deletes one when a device is lost.
+iam.pk.code.c1,多个子域名共用通行密钥时指定 rpId,Set the rpId to share passkeys across subdomains
+iam.dir.title,人员从目录进来，也随目录离开,People arrive from the directory and leave with it
+iam.dir.subtitle,定时从 LDAP / AD / 钉钉 / 企业微信 / 飞书拉取，或让 Okta、Entra ID 通过 SCIM 推送；离职即停用账号并结束会话。,"Pull on a schedule from LDAP / AD / DingTalk / WeCom / Feishu, or let Okta and Entra ID push over SCIM; leavers are disabled and signed out."
+iam.dir.dingtalk,钉钉,DingTalk
+iam.dir.wecom,企业微信,WeCom
+iam.dir.feishu,飞书,Feishu
+iam.dir.sync.t,一行一个身份源，同步组织与用户,"One row per source, orgs and users synced"
+iam.dir.sync.p,按部门 / 组织单元建立 erupt 组织树，新用户自动获得默认角色；可按间隔定时同步，也可立即同步或先试运行核对变更清单。,"Builds the erupt org tree from departments or OUs and gives new users a default role; sync on an interval, on demand, or as a dry run that lists the changes first."
+iam.dir.log.title,目录同步日志,Directory sync log
+iam.dir.log.src,目录源,Source
+iam.dir.log.run,方式,Run
+iam.dir.log.st,状态,Status
+iam.dir.log.dry,试运行,Dry run
+iam.dir.log.sched,定时,Scheduled
+iam.dir.log.manual,立即同步,Manual
+iam.dir.sync.note,缺失用户默认停用，且只停用由该源建立或纳入管理的账号；手工创建的账号永远不受影响，停用不删除数据。,"Missing users are disabled by default, and only accounts this source created or adopted; hand-made accounts are never touched, and nothing is deleted."
+iam.scim.t,Okta、Entra ID 直接推送,Okta and Entra ID push directly
+iam.scim.p,新增一个 SCIM 令牌并选择绑定用户，在身份提供方填入 /scim/v2 地址和 Bearer Token；每个请求都以绑定用户的身份执行。,"Create a SCIM token bound to a user, then give the identity provider the /scim/v2 URL and the bearer token; every request runs as the bound user."
+iam.scim.c1,新建用户，密码同样经过密码策略,"user created, its password checked by the policy"
+iam.scim.c2,停用账号并结束其会话,account disabled and signed out
+iam.scim.c3,用户组即角色，增删成员,groups are roles: add or remove members
+iam.scim.p1.t,Users 与 Groups,Users and Groups
+iam.scim.p1.p,查询、分页、eq 过滤、创建、PUT、PATCH；用户组映射为 erupt 角色，成员即持有该角色的用户。,"Query, paging, eq filters, create, PUT and PATCH; groups map to erupt roles, members are the users holding them."
+iam.scim.p2.t,删除是软删除,Delete is a soft delete
+iam.scim.p2.p,停用、结束会话并释放原账号名，数据行保留，身份提供方可立即用同一个 userName 重建。,"Disables, signs out and frees the user name while keeping the row, so the provider can recreate the same userName at once."
+iam.model.title,加字段、管字段、管数据行，都按角色配,"Add fields, guard fields, scope rows — per role"
+iam.model.subtitle,模型配置的三个标签页各是独立菜单：运行时给代码模型加字段，按 角色 × 字段 × 场景 配置字段权限，按归属字段限定可见数据行。规则从下一个请求起生效，无需重新登录。,"Model Config has three tabs, each its own menu: add fields to code models at run time, set field permissions as a role × field × scene matrix, and scope rows by an owner field. Rules apply from the next request, no re-login."
+iam.fp.t,字段权限：角色 × 字段 × 场景,Field permissions: role × field × scene
+iam.fp.p,选中一个角色和一个模型，矩阵里每个单元格是一个权限；只记录例外，没有配置的字段完全开放。,"Pick a role and a model; every cell of the matrix is a permission. Only exceptions are stored, unset fields stay fully open."
+iam.fp.scene.list,列表,List
+iam.fp.scene.detail,详情,Detail
+iam.fp.scene.export,导出,Export
+iam.fp.scene.add,新增,Add
+iam.fp.scene.edit,修改,Edit
+iam.fp.lv.hide,隐藏,Hidden
+iam.fp.lv.hide.p,字段连同值一起消失，提交也不接受,Field and value are gone; submissions ignore it
+iam.fp.lv.mask,脱敏,Masked
+iam.fp.lv.mask.p,显示但值被掩码，不能搜索、排序、合计,"Shown but masked; no search, sort or totals"
+iam.fp.lv.ro,只读,Read-only
+iam.fp.lv.ro.p,完整显示，不可修改（新增、修改场景）,"Shown in full, not editable (add and edit)"
+iam.fp.lv.req,必填,Required
+iam.fp.lv.req.p,可编辑且不能为空（新增、修改场景）,Editable and must not be empty (add and edit)
+iam.fp.merge,多个角色逐个场景取最宽松：只要一个有发言权的角色没限制，字段就开放；超级管理员不受限制。,"Several roles merge per scene to the most permissive: if any role with a say leaves the field open, it is open. Super admins are never restricted."
+iam.dp.t,数据权限：每个角色看到哪些行,Data permissions: which rows each role sees
+iam.dp.p,一条规则 = 角色 + 模型 + 范围 + 归属字段（指向用户或组织的引用字段），还可加字段条件；覆盖列表、详情、导出、引用选择器与保存校验。,"One rule = role + model + scope + owner field (a reference to a user or org), plus optional field conditions, enforced in lists, detail, export, reference pickers and save checks."
+iam.dp.scope1,仅本人,Own records only
+iam.dp.scope2,本人及下属,Own and subordinates'
+iam.dp.scope3,本组织,Own org
+iam.dp.scope4,本组织及下级,Own org and below
+iam.dp.scope5,本组织及负责的组织（含下级）,Own org and orgs led (with children)
+iam.dp.scope6,指定组织,Selected orgs
+iam.dp.scope7,全部,All
+iam.dp.merge,多个角色的可见范围取并集，任一角色为「全部」即不限制；没有规则时沿用模型类自身的 LookerSelf / LookerOrg 等规则。,"Scopes of several roles are unioned, and any role with All lifts the limit; without a rule the model keeps its own LookerSelf / LookerOrg behaviour."
+iam.ext.t,运行时给代码模型加字段,Add fields to code models at run time
+iam.ext.p,模型类标注 @EruptExtensible 后，在设计器的扩展模式里于代码字段之后追加新字段，发布即生效，不改代码、不重新部署（需要 erupt-designer）。,"Once a class is marked @EruptExtensible, append fields after the code fields in the designer's extension mode and publish — no code change, no redeploy (needs erupt-designer)."
+iam.ext.p1.t,存在模型自己的表里,Stored in the model's own table
+iam.ext.p1.p,新增列名由系统分配（x_1、x_2……），永不复用；列表、表单、搜索、排序与代码字段一样工作。,"Columns are named by the system (x_1, x_2 …) and never reused; lists, forms, search and sort treat them like code fields."
+iam.ext.p2.t,标量类型，只增不删,"Scalar types, add-only"
+iam.ext.p2.p,输入框、数字、日期、选择、附件、富文本等十余种；删除或停用字段时，列和数据都保留。,"Inputs, numbers, dates, choices, attachments, rich text and more; removing or disabling a field keeps its column and data."
+iam.ext.p3.t,集群同步,Cluster-aware
+iam.ext.p3.p,设计保存在主库、启动时加载，一个节点发布后其他节点收到通知同步；UPMS 的用户、组织、角色等模型已可扩展。,"Designs live in the main database and load on start; other nodes sync when one publishes. UPMS users, orgs, roles and more are already extensible."
+iam.ext.code.c1,标注后即可在运行时扩展,now extensible at run time
+iam.ext.code.c2,代码里声明的字段保持不变,fields declared in code stay as they are
+iam.ext.code.c3,发布扩展字段时，表只会新增列,publishing a field only ever adds a column
+iam.ins.title,这个人到底能看到什么，为什么,"What can this person see, and why"
+iam.ins.subtitle,每个结论都调用 erupt-upms 中实际执行权限的同一段代码计算，租户套餐对菜单的限制也计入——不会出现「页面说能看，实际看不到」。,"Every answer is computed by the same erupt-upms code that enforces access, tenant package limits included — the page never disagrees with run time."
+iam.ins.user.t,按用户查,By user
+iam.ins.user.p,列出用户的角色（临时授权带到期时间）、能打开的菜单及授予它的角色、每个相关模型的字段权限与数据范围：各角色的设置与最终生效的结果。,"Lists the user's roles (temporary ones with expiry), the menus they can open and the role behind each, and every related model's field permissions and row scope: each role's setting and the final result."
+iam.ins.menu.t,按菜单查,By menu
+iam.ins.menu.p,选一个菜单，列出能打开它的所有用户及其经由的角色，超级管理员也在其中。,"Pick a menu and see every user who can open it and through which role, super admins included."
+iam.lp.title,管理权也要最小化,Least privilege for admins too
+iam.lp.subtitle,分级管理员只能管自己范围内的用户和角色；数据权限在范围之内还能按字段继续收窄。,"Delegated admins manage only the users and roles in their scope; data permissions narrow a scope further by the model's fields."
+iam.da.t,分级管理员,Delegated admin
+iam.da.p,为某个角色划定范围：可管理哪些组织的用户、可分配哪些角色。范围在 erupt-upms 中强制执行，用户列表、组织树、角色选项都按范围过滤。,"Scope a role: which orgs' users it manages and which roles it may assign. erupt-upms enforces it — user lists, the org tree and role options are filtered."
+iam.da.role,角色,Role
+iam.da.role.v,华东区 HR 管理员,East Region HR Admin
+iam.da.users,可管理的用户,Manages users in
+iam.da.users.v,本组织及下级,Own org and below
+iam.da.roles,可分配的角色,May assign
+iam.da.roles.v,仅限自己拥有的角色,Only roles they hold
+iam.da.note,范围外新增、移动、删除用户，分配范围外的角色，修改自己的角色，都会被拒绝。,"Adding, moving or deleting users outside the scope, assigning roles outside it, or changing one's own roles is refused."
+iam.rc.t,字段条件,Field conditions
+iam.rc.p,数据范围之内再按模型字段收窄：可添加多组条件，也可直接写一条表达式，行需同时满足。,"Narrow a data scope further by the model's fields: add any number of conditions or write one expression, and a row has to meet them all."
+iam.rc.scope,范围,Scope
+iam.rc.scope.v,本组织,Own org
+iam.rc.cond,字段条件,Condition
+iam.rc.cond.v,状态 等于 进行中,Status equals Open
+iam.rc.expr,条件表达式,Expression
+iam.rc.note,条件中的值不会拼进 SQL：规则把它们另存为独立的行，查询时按字段类型读取。,"Values never enter the SQL: the rule keeps them as rows of its own, read at query time as the type of their field."
+iam.how.title,不改业务代码,No changes to your code
+iam.how.subtitle,erupt-iam 本身不含登录代码：erupt-upms 在账号生命周期的关键时刻依次询问所有 LoginPolicy，第一个拒绝信息生效。,"erupt-iam carries no sign-in code: erupt-upms asks every LoginPolicy at key moments of the account lifecycle, and the first refusal wins."
+iam.how.h1,/login 与 erupt-sso，在查找账号之前：判断 IP、时段、地区,"/login and erupt-sso, before the account lookup: IP, hours, region"
+iam.how.h2,所有登录路径签发 token 前：会话上限、强制 MFA、密码过期,"Before any sign-in path issues a token: session ceiling, enforced MFA, password age"
+iam.how.h3,自助修改、管理员重置、新增用户、SCIM：校验密码策略,"Self-service, admin reset, new user, SCIM: password policy check"
+iam.how.h4,在修改事务内：保存被替换的旧密码哈希，用于历史密码校验,Inside the change transaction: keeps the replaced hash for the history check
+iam.how.p1.t,引入即自动装配,Auto-configured
+iam.how.p1.p,要求 erupt 2.5.0；安全策略每条规则默认关闭，保存之前登录行为与原来完全一致。,"Requires erupt 2.5.0; every Security Policy rule is off by default, so sign-in is unchanged until you save it."
+iam.how.p2.t,AI 读不到安全配置,Hidden from AI agents
+iam.how.p2.p,安全策略、目录源、SCIM 令牌、字段 / 数据权限等模型都设置了 @Power(ai = false)，AI 智能体既读不到也改不了。,"Security policy, directory sources, SCIM tokens, field and row rules and the rest are @Power(ai = false): AI agents can neither read nor change them."
+iam.cta.title,把身份与访问治理交给 erupt-iam,Hand identity and access to erupt-iam
+iam.cta.subtitle,由 Erupt 框架团队官方出品与维护，源码交付，可与你的业务深度定制。,"Built and maintained by the Erupt framework team, delivered as source and open to deep customization."
+iam.cta.box,Erupt IAM · 商业模块,Erupt IAM · commercial module
+iam.cta.box.p,查看定价与购买流程，或直接联系作者咨询。,"See pricing and how to buy, or contact the author."
+iam.cta.p1.t,完整源码 · 全版本升级,Full source · all upgrades
+iam.cta.p1.p,包含技术支持，erupt 相关问题优先支持，合理需求免费实现。,"Technical support included, Erupt questions answered first, reasonable requests built free."
+iam.cta.p2.t,无 License 限制,No license limits
+iam.cta.p2.p,可多项目复用，无商用限制。,"Reuse across projects, commercial use allowed."
+iam.cta.p3.t,禁止二次分发,No redistribution
+iam.cta.p3.p,源码不得二次开源或分发。,The source may not be re-open-sourced or redistributed.
 nav.config,⚙️ 配置中心 Config,⚙️ Config Center
 nav.sub.config,可视化管理 Spring 配置,"Spring config, managed visually"
 cfg.hero.tagline,配置中心不必是另一个服务,A config center need not be another service
@@ -1807,6 +2020,20 @@ dsn.store.p3.t,随设计一起发布,Published with the design
 dsn.store.p3.p,发布时建表、补列；旧版 2.1.x 的 e_designer_data 不自动迁移，重新发布即得到新表结构。,"Publishing creates or extends the table; 2.1.x data in e_designer_data is not migrated automatically, republish to get the new schema."
 dsn.store.p4.t,记得挂持久卷,Mount a persistent volume
 dsn.store.p4.p,designer.db 不在主数据库里，请挂到持久化卷并纳入备份，否则容器重建后设计器数据会丢失。,"designer.db is outside the main database: mount it on a persistent volume and back it up, or a rebuilt container loses the designer's data."
+dsn.ext.title,给代码里的模型，在运行时加字段,"Add fields to a code model, at run time"
+dsn.ext.subtitle,"2.5.0 起设计器有扩展模式：类上标注 @EruptExtensible 的模型，有权限的用户可在表格页点「设计」追加字段，无需改代码、无需重启。","As of 2.5.0 the designer has an extend mode: on a model whose class carries @EruptExtensible, an authorized user clicks Design on its table page and appends fields — no code change, no restart."
+dsn.ext.code.c1,代码中声明的字段保持不变,fields declared in code stay as they are
+dsn.ext.tbl.ro,只读,read-only
+dsn.ext.tbl.added,运行时追加,added at run time
+dsn.ext.p1.t,代码字段只读,Code fields stay read-only
+dsn.ext.p1.p,"来自 @EruptField 的字段在设计器中只读，追加的字段可编辑、可停用。","Fields from @EruptField are read-only in the designer; appended fields can be edited or disabled."
+dsn.ext.p2.t,存在模型自己的表里,Stored in the model's own table
+dsn.ext.p2.p,"发布后追加字段落在模型数据表新增的扩展列中，列表、表单、搜索、排序与 Excel 导入都像注解字段一样读写，表结构只增不减。","Once published, appended fields live in new columns of the model's own table; list, form, search, sort and Excel import treat them like annotated fields, and the schema only ever grows."
+dsn.ext.p3.t,标量类型,Scalar types
+dsn.ext.p3.p,"文本、长文本、整数、小数、布尔、日期等标量类型；关联字段需要实体映射，仍在代码中定义。仅适用于 JPA 模型。","Text, long text, integers, decimals, booleans, dates; relations need an entity mapping and stay in code. JPA models only."
+dsn.ext.p4.t,可导出为注解,Exportable as annotations
+dsn.ext.p4.p,追加的字段可导出为注解代码，日后随时移入模型源码。,Appended fields export as annotation code to move into the model's source later.
+dsn.ext.iam,扩展字段的保存与发布由商业模块提供：,Saving and publishing appended fields is provided by the commercial module
 dsn.cta.title,先拖出来，再决定要不要写,"Drag it first, decide later whether to write it"
 dsn.cta.subtitle,引入 erupt-designer，菜单里多出 Form Designer；设计满意了，Export Code 带走。,"Add erupt-designer and a Form Designer menu appears; when the design is right, Export Code takes it with you."
 dsn.cta.doc,查看文档,Documentation
