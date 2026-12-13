@@ -344,6 +344,8 @@
     .dg-code .k { color: var(--c-purple); }
     .dg-code .s { color: var(--c-green); }
     .dg-code .c { color: rgba(240, 232, 214, .35); font-style: italic; }
+    .dg-code .cm { color: rgba(240, 232, 214, .35); font-style: italic; }
+    .dg-code.dg-code-auto { height: auto; }
 
     .dg-pt { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--c-border); }
     .dg-pt:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -626,6 +628,50 @@
                         <div class="dg-pt-d">{{p.desc}}</div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- §6b EXTEND MODE (2.5.0): append fields to a code model at run time -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-v">Extend · v2.5.0+</span>
+            <h2 class="h2">{{'dsn.ext.title'|i18n}}</h2>
+            <p class="sub" style="max-width:580px;margin:0 auto">{{'dsn.ext.subtitle'|i18n}}</p>
+        </div>
+        <div class="g2 r dg-reveal">
+            <div class="c">
+                <div class="dg-code dg-code-auto" style="margin-bottom:16px">
+                    <div class="dg-code-bar">
+                        <div class="dg-dot" style="background:#ff5f56"></div>
+                        <div class="dg-dot" style="background:#ffbd2e"></div>
+                        <div class="dg-dot" style="background:#27c93f"></div>
+                        <span class="dg-code-title">Customer.java</span>
+                    </div>
+<pre><span class="a">@EruptExtensible</span>
+<span class="a">@Erupt</span>(name = <span class="s">"Customer"</span>)
+<span class="a">@Table</span>(name = <span class="s">"t_customer"</span>)
+<span class="a">@Entity</span>
+<span class="k">public class</span> Customer <span class="k">extends</span> BaseModel {
+    <span class="cm">// {{'dsn.ext.code.c1'|i18n}}</span>
+}</pre>
+                </div>
+                <div class="dg-tbl">
+                    <span class="hd">t_customer</span><span class="hd">type</span><span class="hd">{{'dsn.store.tbl.from'|i18n}}</span>
+                    <span>name</span><span>VARCHAR</span><span>@EruptField · {{'dsn.ext.tbl.ro'|i18n}}</span>
+                    <span>level</span><span>VARCHAR</span><span>@EruptField · {{'dsn.ext.tbl.ro'|i18n}}</span>
+                    <span class="new">ext_*</span><span class="new">DATE</span><span class="new">+ {{'dsn.ext.tbl.added'|i18n}}</span>
+                </div>
+            </div>
+            <div class="c">
+                <div class="dg-pt" ng-repeat="p in extPoints">
+                    <span class="dg-pt-ic">{{p.icon}}</span>
+                    <div>
+                        <div class="dg-pt-t">{{p.title}}</div>
+                        <div class="dg-pt-d">{{p.desc}}</div>
+                    </div>
+                </div>
+                <p class="sub" style="font-size:12.5px;margin-top:4px;padding-top:12px">
+                    {{'dsn.ext.iam'|i18n}} <a href="#!/iam">erupt-iam →</a>
+                </p>
             </div>
         </div>
 

@@ -42,6 +42,20 @@ app.controller("cube", function ($scope, $timeout, i18nService) {
         { icon: '🔽', name: i18nService.t('cube.viz.f6.name'), desc: i18nService.t('cube.viz.f6.desc') }
     ];
 
+    // Data Screen (2.5.0): canvas · editor · widgets · look
+    $scope.screenFeatures = [
+        'type = SCREEN · 1920 × 1080 · contain / width / stretch',
+        'layers · align · rulers · undo / redo',
+        'LABEL · IMAGE · BORDER · DIVIDER · CLOCK · IFRAME · VIDEO',
+        'tech · neon · ocean · warm · accent'
+    ].map(function (code, i) {
+        return {
+            code: code,
+            name: i18nService.t('cube.screen.f' + (i + 1) + '.name'),
+            desc: i18nService.t('cube.screen.f' + (i + 1) + '.desc')
+        };
+    });
+
     $scope.docBase = 'https://docs.erupt.xyz/' + (zh ? 'zh' : 'en') + '/modules/pro/erupt-cube';
     $scope.openDoc = function (path) {
         window.open('https://docs.erupt.xyz/' + (zh ? 'zh' : 'en') + '/modules/' + path, '_blank');

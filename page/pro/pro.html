@@ -323,6 +323,54 @@
         border-bottom-style: solid;
     }
 
+    /* Full-width card (erupt-iam): shot left, body right */
+    .pro-page .pro-card-wide {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        min-height: 0;
+        border-right: none;
+    }
+
+    .pro-page .pro-card-wide .pro-card-shot {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 280px;
+        border-bottom: 0;
+        border-right: 1px solid var(--c-border);
+    }
+
+    .pro-page .pro-card-wide .pro-card-feats {
+        columns: 2;
+        column-gap: 28px;
+        flex: 0 0 auto;
+    }
+
+    .pro-page .pro-card-wide .pro-card-feats li {
+        break-inside: avoid;
+    }
+
+    .pro-page .pro-card-wide .pro-card-cta {
+        max-width: 420px;
+    }
+
+    @media (max-width: 1000px) {
+        .pro-page .pro-card-wide {
+            grid-template-columns: 1fr;
+        }
+
+        .pro-page .pro-card-wide .pro-card-shot {
+            aspect-ratio: 16 / 9;
+            height: auto;
+            min-height: 0;
+            border-right: 0;
+            border-bottom: 1px solid var(--c-border);
+        }
+
+        .pro-page .pro-card-wide .pro-card-feats {
+            columns: 1;
+        }
+    }
+
     /* Multi-tenant demo list */
     .pro-page .pro-card-demos {
         margin-top: 6px;
@@ -740,6 +788,95 @@
                 </div>
             </div>
 
+        </div>
+
+        <!-- ── §2b' Card 5 · erupt-iam (new in 2.5.0), full-width ── -->
+        <div class="r reveal">
+            <div class="c clickable pro-card pro-card-wide no-bb">
+                <span class="pro-card-ghost">05</span>
+                <span class="tag tag-y"
+                      style="position:absolute;top:10px;left:12px;z-index:3;margin-bottom:0">NEW · 2.5.0</span>
+                <div class="pro-card-shot">
+                    <svg aria-label="Erupt IAM" preserveAspectRatio="xMidYMid meet" role="img"
+                         viewBox="-14 -20 348 220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern height="16" id="gp-iam" patternUnits="userSpaceOnUse" width="16">
+                                <path d="M16 0H0V16" fill="none" opacity="0.08" stroke="#14120B" stroke-width="0.5"/>
+                            </pattern>
+                        </defs>
+                        <rect fill="url(#gp-iam)" height="1200" width="1600" x="-640" y="-500"/>
+                        <!-- user / role / permission table -->
+                        <rect fill="#14120B" height="112" width="150" x="150" y="42"/>
+                        <rect fill="#FFFFFF" height="112" stroke="#14120B" stroke-width="2" width="150" x="146" y="38"/>
+                        <rect fill="#14120B" height="16" width="150" x="146" y="38"/>
+                        <text fill="#F0E8D6" font-family="ui-monospace,monospace" font-size="7" font-weight="700"
+                              x="154" y="49">FIELD · ROW POWER
+                        </text>
+                        <g font-family="ui-monospace,monospace" font-size="7" fill="#14120B">
+                            <text x="154" y="68">salary</text>
+                            <text x="154" y="88">phone</text>
+                            <text x="154" y="108">region</text>
+                            <text x="154" y="128">contract</text>
+                        </g>
+                        <g stroke="#14120B" stroke-width="1.5">
+                            <rect fill="#BCA0F2" height="10" width="44" x="244" y="60"/>
+                            <rect fill="#FCE566" height="10" width="44" x="244" y="80"/>
+                            <rect fill="#93D655" height="10" width="44" x="244" y="100"/>
+                            <rect fill="#4FC8EC" height="10" width="44" x="244" y="120"/>
+                        </g>
+                        <g font-family="ui-monospace,monospace" font-size="5.5" font-weight="700" fill="#14120B">
+                            <text x="250" y="67.5">HIDDEN</text>
+                            <text x="250" y="87.5">MASKED</text>
+                            <text x="250" y="107.5">OWN ORG</text>
+                            <text x="250" y="127.5">READONLY</text>
+                        </g>
+                        <g opacity="0.15" stroke="#14120B">
+                            <line x1="146" x2="296" y1="76" y2="76"/>
+                            <line x1="146" x2="296" y1="96" y2="96"/>
+                            <line x1="146" x2="296" y1="116" y2="116"/>
+                        </g>
+                        <!-- shield + key -->
+                        <g transform="translate(74, 92)">
+                            <path d="M4,-48 L50,-32 L50,6 C50,32 30,48 4,58 C-22,48 -42,32 -42,6 L-42,-32 Z" fill="#14120B"/>
+                        </g>
+                        <g transform="translate(70, 88)">
+                            <path d="M4,-48 L50,-32 L50,6 C50,32 30,48 4,58 C-22,48 -42,32 -42,6 L-42,-32 Z" fill="#4FC8EC"
+                                  stroke="#14120B" stroke-width="2"/>
+                            <circle cx="4" cy="-6" fill="#FFFFFF" r="13" stroke="#14120B" stroke-width="2"/>
+                            <circle cx="4" cy="-6" fill="#14120B" r="4"/>
+                            <rect fill="#FFFFFF" height="26" stroke="#14120B" stroke-width="2" width="8" x="0" y="6"/>
+                            <rect fill="#14120B" height="4" width="8" x="8" y="22"/>
+                        </g>
+                        <text fill="#14120B" font-family="ui-monospace,monospace" font-size="8" font-weight="700" opacity="0.6"
+                              x="26" y="164">PASSKEY · SCIM 2.0
+                        </text>
+                    </svg>
+                </div>
+                <div class="pro-card-body">
+                    <span class="pro-card-name">erupt-iam</span>
+                    <h3 class="pro-card-title">{{'pro.card.iam.title' | i18n}}</h3>
+                    <p class="pro-card-sub">{{'pro.card.iam.sub' | i18n}}</p>
+                    <div class="pro-card-price">
+                        <span class="pro-card-price-num">{{'pro.card.iam.price' | i18n}}</span>
+                        <span class="pro-card-price-unit">{{'pro.card.unit' | i18n}}</span>
+                    </div>
+                    <ul class="pro-card-feats">
+                        <li>{{'pro.card.iam.f1' | i18n}}</li>
+                        <li>{{'pro.card.iam.f2' | i18n}}</li>
+                        <li>{{'pro.card.iam.f3' | i18n}}</li>
+                        <li>{{'pro.card.iam.f4' | i18n}}</li>
+                        <li>{{'pro.card.iam.f5' | i18n}}</li>
+                        <li>{{'pro.card.iam.f6' | i18n}}</li>
+                    </ul>
+                    <div class="pro-card-cta">
+                        <a class="wbtn wbtn-o"
+                           ng-href="https://docs.erupt.xyz/{{currentLang.substring(0,2)}}/modules/pro/erupt-iam/"
+                           target="_blank">{{'pro.cta.doc'
+                            | i18n}}</a>
+                        <a class="wbtn" href="#!/iam">{{'pro.cta.detail' | i18n}}</a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ── §2c Guarantee title ── -->

@@ -1,0 +1,929 @@
+<style>
+    /* ── Erupt IAM — Playful-Brutalist, paper + cyan, sign-in checklist + real screenshots ── */
+
+    /* ── Hero: copy left / sign-in pipeline right ── */
+    .iam-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        min-height: 520px;
+    }
+
+    .iam-hero-l {
+        padding: 64px 48px 56px;
+        border-right: 1px solid var(--c-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .iam-eyebrow {
+        font-family: var(--c-mono);
+        font-size: 10.5px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--c-text2);
+        display: block;
+        margin-bottom: 18px;
+    }
+
+    .iam-h1 {
+        font-size: clamp(34px, 4.4vw, 54px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -.03em;
+        color: var(--c-text);
+        margin: 0 0 16px;
+    }
+
+    .iam-h1 em {
+        font-style: normal;
+        display: inline-block;
+        background: var(--c-cyan);
+        border: 2px solid var(--c-border);
+        box-shadow: 4px 4px 0 var(--c-text);
+        padding: 0 14px 4px;
+        transform: rotate(-1deg);
+    }
+
+    .iam-tagline {
+        font-size: clamp(17px, 1.8vw, 22px);
+        font-weight: 700;
+        letter-spacing: -.01em;
+        color: var(--c-text);
+        margin: 0 0 14px;
+    }
+
+    .iam-badge {
+        display: inline-block;
+        border: 1.5px solid var(--c-border);
+        background: var(--c-paper);
+        color: var(--c-text);
+        padding: 4px 10px 3px;
+        font-size: 10.5px;
+        font-weight: 700;
+        font-family: var(--c-mono);
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin: 3px 2px;
+    }
+
+    .iam-hero-r {
+        position: relative;
+        min-width: 0;
+        padding: 48px 44px;
+        background-image: linear-gradient(var(--c-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+        background-size: 32px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* sign-in pipeline card */
+    .iam-pipe {
+        width: 100%;
+        max-width: 520px;
+        background: var(--c-paper);
+        border: 2px solid var(--c-border);
+        box-shadow: 6px 6px 0 var(--c-text);
+    }
+
+    .iam-pipe-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-bottom: 2px solid var(--c-border);
+        background: var(--c-cyan);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .iam-pipe-bar code {
+        margin-left: auto;
+        font-family: var(--c-mono);
+        font-size: 10.5px;
+        font-weight: 400;
+        color: var(--c-text);
+        background: none;
+        padding: 0;
+    }
+
+    .iam-ph {
+        font-family: var(--c-mono);
+        font-size: 9.5px;
+        letter-spacing: .12em;
+        color: var(--c-text2);
+        padding: 8px 14px 6px;
+        background: rgba(20, 18, 11, .03);
+        border-bottom: 1px solid var(--c-border);
+    }
+
+    .iam-chk {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-bottom: 1px dashed rgba(20, 18, 11, .18);
+        font-size: 12.5px;
+    }
+
+    .iam-chk code {
+        margin-left: auto;
+        font-family: var(--c-mono);
+        font-size: 10.5px;
+        color: var(--c-text2);
+        background: none;
+        padding: 0;
+    }
+
+    .iam-ok {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid var(--c-border);
+        background: var(--c-green);
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 13px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .iam-pipe-end {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-top: 1px solid var(--c-border);
+        font-family: var(--c-mono);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .iam-pipe-end b {
+        background: var(--c-green);
+        border: 1.5px solid var(--c-border);
+        padding: 2px 8px;
+    }
+
+    .iam-deny {
+        position: absolute;
+        right: 24px;
+        top: 26px;
+        font-family: var(--c-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--c-code-text);
+        background: var(--c-code-bg);
+        border: 2px solid var(--c-border);
+        box-shadow: 3px 3px 0 #FF8A80;
+        padding: 8px 12px;
+        transform: rotate(2deg);
+    }
+
+    .iam-deny b { color: #FF8A80; }
+
+    /* ── Window (paper) + screenshot ── */
+    .iam-win {
+        background: var(--c-paper);
+        border: 2px solid var(--c-border);
+        box-shadow: var(--c-shadow);
+        overflow: hidden;
+        text-align: left;
+    }
+
+    .iam-win-bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 16px;
+        background: var(--c-code-bg);
+        color: var(--c-code-text);
+    }
+
+    .iam-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .iam-win-title {
+        flex: 1;
+        text-align: center;
+        font-size: 11px;
+        font-family: var(--c-mono);
+        color: rgba(240, 232, 214, .45);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .iam-win-chip {
+        font-family: var(--c-mono);
+        font-size: 9.5px;
+        color: var(--c-cyan);
+        border: 1px solid rgba(79, 200, 236, .4);
+        padding: 2px 8px;
+        letter-spacing: .06em;
+        white-space: nowrap;
+    }
+
+    .iam-shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-top: 2px solid var(--c-border);
+    }
+
+    /* ── Code ── */
+    .iam-code {
+        padding: 18px 22px;
+        font-family: var(--c-mono);
+        font-size: 12px;
+        line-height: 1.75;
+        color: var(--c-code-text);
+        background: var(--c-code-bg);
+        white-space: pre;
+        overflow-x: auto;
+    }
+
+    .iam-code .a { color: var(--c-cyan); }
+    .iam-code .k { color: var(--c-purple); }
+    .iam-code .s { color: var(--c-green); }
+    .iam-code .cm { color: rgba(240, 232, 214, .35); font-style: italic; }
+
+    /* ── Cards ── */
+    .iam-ghost {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        font-size: 48px;
+        font-weight: 800;
+        font-family: var(--c-mono);
+        color: var(--c-text);
+        opacity: .05;
+        line-height: 1;
+        pointer-events: none;
+        letter-spacing: -.04em;
+    }
+
+    .iam-icon {
+        font-size: 1.5em;
+        line-height: 1;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .iam-tag {
+        display: inline-block;
+        border: 1px solid var(--c-border);
+        color: var(--c-text2);
+        padding: 1px 7px;
+        font-size: 9.5px;
+        font-family: var(--c-mono);
+        letter-spacing: .1em;
+        vertical-align: middle;
+        margin-left: 6px;
+        white-space: nowrap;
+    }
+
+    /* split row: narrow text / wide screenshot */
+    .iam-split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .iam-split.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+    .iam-split > div { min-width: 0; }
+    .iam-split > div:first-child { border-right: 1px solid var(--c-border); }
+
+    .iam-step {
+        position: relative;
+        padding: 18px 0 18px 54px;
+        border-bottom: 1px dashed var(--c-border);
+    }
+
+    .iam-step:last-child { border-bottom: 0; }
+
+    .iam-step-n {
+        position: absolute;
+        left: 0;
+        top: 18px;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--c-border);
+        box-shadow: 3px 3px 0 var(--c-text);
+        background: var(--c-yellow);
+        font-family: var(--c-mono);
+        font-size: 12px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .iam-step b { display: block; font-size: 14px; color: var(--c-text); margin-bottom: 4px; }
+    .iam-step p { font-size: 13px; color: var(--c-text2); line-height: 1.6; margin: 0; }
+
+    .iam-pt {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px dashed var(--c-border);
+        font-size: 13px;
+        color: var(--c-text2);
+        line-height: 1.6;
+    }
+
+    .iam-pt:last-child { border-bottom: 0; }
+    .iam-pt b { color: var(--c-text); display: block; font-size: 14px; margin-bottom: 2px; }
+
+    .iam-chip {
+        display: inline-block;
+        font-family: var(--c-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        border: 1.5px solid var(--c-border);
+        background: var(--c-paper);
+        padding: 3px 9px;
+        margin: 0 6px 8px 0;
+    }
+
+    .iam-chip.on { background: var(--c-cyan); box-shadow: 2px 2px 0 var(--c-text); }
+
+    /* ── Tables ── */
+    .iam-table-wrap { overflow-x: auto; }
+
+    .iam-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .iam-table th {
+        font-family: var(--c-mono);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--c-text2);
+        text-align: left;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--c-border);
+        background: rgba(20, 18, 11, .03);
+        white-space: nowrap;
+    }
+
+    .iam-table td {
+        padding: 9px 12px;
+        border-bottom: 1px dashed rgba(20, 18, 11, .18);
+        color: var(--c-text);
+        white-space: nowrap;
+    }
+
+    .iam-table tr:last-child td { border-bottom: 0; }
+    .iam-table code { font-family: var(--c-mono); font-size: 11px; color: var(--c-text2); background: none; padding: 0; }
+
+    .iam-st {
+        font-family: var(--c-mono);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        border: 1.5px solid var(--c-border);
+        padding: 2px 6px;
+        color: var(--c-text);
+        white-space: nowrap;
+    }
+
+    .iam-st.g { background: var(--c-green); }
+    .iam-st.y { background: var(--c-yellow); }
+    .iam-st.v { background: var(--c-purple); }
+    .iam-st.k { background: var(--c-code-bg); color: var(--c-code-text); }
+
+    .iam-lv {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 10px 0;
+        border-bottom: 1px dashed rgba(20, 18, 11, .18);
+        font-size: 13px;
+        color: var(--c-text2);
+        line-height: 1.55;
+    }
+
+    .iam-lv:last-child { border-bottom: 0; }
+    .iam-lv .iam-st { justify-self: start; font-size: 10px; padding: 3px 8px; }
+
+    .iam-lab {
+        display: block;
+        font-family: var(--c-mono);
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--c-text2);
+        margin: 0 0 10px;
+    }
+
+    .iam-note {
+        margin-top: 16px;
+        font-size: 12.5px;
+        color: var(--c-text);
+        border: 1.5px solid var(--c-border);
+        background: rgba(var(--c-yellow-rgb), .35);
+        padding: 10px 12px;
+        line-height: 1.55;
+    }
+
+    .iam-scope {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        font-size: 13px;
+        color: var(--c-text);
+        border-bottom: 1px dashed rgba(20, 18, 11, .18);
+    }
+
+    .iam-scope:last-child { border-bottom: 0; }
+
+    .iam-scope span {
+        font-family: var(--c-mono);
+        font-size: 10px;
+        color: var(--c-text2);
+        width: 22px;
+    }
+
+    /* delegated admin rule mockup */
+    .iam-rule {
+        border: 2px solid var(--c-border);
+        box-shadow: 3px 3px 0 var(--c-text);
+        background: var(--c-paper);
+        margin: 18px 0 6px;
+    }
+
+    .iam-rule-row {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        border-bottom: 1px dashed rgba(20, 18, 11, .18);
+        font-size: 12.5px;
+    }
+
+    .iam-rule-row:last-child { border-bottom: 0; }
+    .iam-rule-row > span { padding: 8px 12px; }
+    .iam-rule-row > span:first-child { font-family: var(--c-mono); font-size: 10.5px; color: var(--c-text2); border-right: 1px solid var(--c-border); background: rgba(20, 18, 11, .03); }
+
+    .iam-reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .iam-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 1000px) {
+        .iam-hero, .iam-split, .iam-split.rev { grid-template-columns: minmax(0, 1fr); }
+        .iam-hero-l { border-right: 0; border-bottom: 1px solid var(--c-border); padding: 48px 32px; }
+        .iam-split > div:first-child { border-right: 0; border-bottom: 1px solid var(--c-border); }
+        .iam .g4 { grid-template-columns: 1fr 1fr; }
+        .iam .g4 > .c:nth-child(2n) { border-right: none; }
+    }
+
+    @media (max-width: 768px) {
+        .iam-hero-l { padding: 40px 20px; }
+        .iam-hero-r { padding: 72px 16px 32px; }
+        .iam-deny { right: 12px; top: 16px; }
+        .iam-win-chip { display: none; }
+        .iam .g2, .iam .g4 { grid-template-columns: 1fr; }
+        .iam .c { border-right: none !important; }
+        .iam-split > div { padding: 24px 20px !important; }
+        .iam-rule-row { grid-template-columns: 110px minmax(0, 1fr); }
+    }
+</style>
+
+<div class="iam" ng-controller="iam">
+    <div class="fr">
+
+        <!-- §1 HERO -->
+        <div class="r iam-hero">
+            <div class="iam-hero-l">
+                <span class="iam-eyebrow">PRO · xyz.erupt:erupt-iam · 2.5.0+</span>
+                <h1 class="iam-h1">Erupt <em>IAM</em></h1>
+                <p class="iam-tagline">{{'iam.hero.tagline'|i18n}}</p>
+                <p class="sub" style="max-width:48ch;margin-bottom:22px">{{'iam.hero.sub'|i18n}}</p>
+                <div style="margin-bottom:24px">
+                    <span class="iam-badge">{{'iam.badge.mfa'|i18n}}</span>
+                    <span class="iam-badge">LDAP · AD</span>
+                    <span class="iam-badge">SCIM 2.0</span>
+                    <span class="iam-badge">{{'iam.badge.perm'|i18n}}</span>
+                    <span class="iam-badge">{{'iam.badge.code'|i18n}}</span>
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap">
+                    <a class="wbtn wbtn-o"
+                       ng-href="https://docs.erupt.xyz/{{currentLang.substring(0,2)}}/modules/pro/erupt-iam/"
+                       target="_blank">{{'iam.btn.doc'|i18n}}</a>
+                    <a class="wbtn" href="#!/pro">{{'pro.btn.pricing'|i18n}}</a>
+                </div>
+            </div>
+            <div class="iam-hero-r">
+                <div class="iam-pipe">
+                    <div class="iam-pipe-bar">LoginPolicy<code>alice · 198.51.100.24</code></div>
+                    <div ng-repeat="c in checks">
+                        <div class="iam-ph" ng-if="$first || checks[$index-1].ph !== c.ph">{{c.ph}}()</div>
+                        <div class="iam-chk"><span class="iam-ok">✓</span>{{c.name}}<code>{{c.v}}</code></div>
+                    </div>
+                    <div class="iam-pipe-end"><b>TOKEN</b>{{'iam.hero.ok'|i18n}}</div>
+                </div>
+                <div class="iam-deny">203.0.113.7 · <b>DENIED</b> · {{'iam.hero.deny'|i18n}}</div>
+            </div>
+        </div>
+
+        <!-- §2 EIGHT MENUS -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag">Identity &amp; Access</span>
+            <h2 class="h2">{{'iam.menu.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.menu.subtitle'|i18n}}</p>
+        </div>
+        <div class="g4 r iam-reveal">
+            <div class="c" ng-repeat="m in menus" ng-class="{'no-bb': $index > 3}">
+                <span class="iam-ghost">0{{$index+1}}</span>
+                <span class="iam-icon">{{m.icon}}</span>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+                    <h3 class="h3" style="margin:0">{{m.title}}</h3>
+                    <span class="iam-tag">{{m.tag}}</span>
+                </div>
+                <p class="sub" style="font-size:13px">{{m.desc}}</p>
+            </div>
+        </div>
+
+        <!-- §3 SECURITY POLICY -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-y">Security Policy</span>
+            <h2 class="h2">{{'iam.sec.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.sec.subtitle'|i18n}}</p>
+        </div>
+        <div class="r iam-split iam-reveal">
+            <div style="padding:24px 36px">
+                <div class="iam-step" ng-repeat="s in steps">
+                    <span class="iam-step-n">0{{$index+1}}</span>
+                    <b>{{s.title}}</b>
+                    <p>{{s.desc}}</p>
+                </div>
+            </div>
+            <div style="padding:40px 36px;display:flex;align-items:center">
+                <div class="iam-win" style="width:100%">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Identity &amp; Access → Security Policy</span>
+                        <span class="iam-win-chip">4 STEPS</span>
+                    </div>
+                    <img class="iam-shot" src="images/iam/security-policy.png" loading="lazy"
+                         alt="Erupt IAM Security Policy">
+                </div>
+            </div>
+        </div>
+
+        <!-- §4 PASSKEYS -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-g">Passkeys</span>
+            <h2 class="h2">{{'iam.pk.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.pk.subtitle'|i18n}}</p>
+        </div>
+        <div class="r iam-split rev iam-reveal">
+            <div style="padding:40px 36px">
+                <div class="iam-win">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Identity &amp; Access → Passkeys</span>
+                        <span class="iam-win-chip">WEBAUTHN</span>
+                    </div>
+                    <img class="iam-shot" src="images/iam/passkeys.png" loading="lazy" alt="Erupt IAM Passkeys">
+                </div>
+            </div>
+            <div style="padding:24px 36px">
+                <div class="iam-pt" ng-repeat="p in pkPoints"><span>{{p.icon}}</span>
+                    <div><b>{{p.title}}</b>{{p.desc}}</div>
+                </div>
+                <div class="iam-win" style="margin:8px 0 16px">
+<div class="iam-code"><span class="cm"># {{'iam.pk.code.c1'|i18n}}</span>
+<span class="k">erupt</span>:
+  <span class="k">iam</span>:
+    <span class="k">passkey</span>:
+      <span class="k">rp-id</span>: <span class="s">example.com</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- §5 DIRECTORY SYNC + SCIM -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-v">Provisioning</span>
+            <h2 class="h2">{{'iam.dir.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.dir.subtitle'|i18n}}</p>
+        </div>
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb">
+                <span class="iam-lab">Directory Sync</span>
+                <h3 class="h3">{{'iam.dir.sync.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px;margin-bottom:16px">{{'iam.dir.sync.p'|i18n}}</p>
+                <div>
+                    <span class="iam-chip" ng-class="{on: $index < 2}" ng-repeat="s in sources">{{s}}</span>
+                </div>
+                <div class="iam-win" style="margin-top:10px">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">{{'iam.dir.log.title'|i18n}}</span>
+                    </div>
+                    <div class="iam-table-wrap">
+                        <table class="iam-table">
+                            <thead>
+                            <tr>
+                                <th>{{'iam.dir.log.src'|i18n}}</th>
+                                <th>{{'iam.dir.log.run'|i18n}}</th>
+                                <th>+</th>
+                                <th>~</th>
+                                <th>−</th>
+                                <th>{{'iam.dir.log.st'|i18n}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="r in syncLog">
+                                <td><code>{{r.src}}</code></td>
+                                <td>{{r.run}}</td>
+                                <td>{{r.c}}</td>
+                                <td>{{r.u}}</td>
+                                <td>{{r.d}}</td>
+                                <td><span class="iam-st" ng-class="r.color">{{r.st}}</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="iam-note">{{'iam.dir.sync.note'|i18n}}</div>
+            </div>
+            <div class="c no-bb">
+                <span class="iam-lab">SCIM 2.0</span>
+                <h3 class="h3">{{'iam.scim.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px;margin-bottom:16px">{{'iam.scim.p'|i18n}}</p>
+                <div class="iam-win">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Okta / Entra ID → /scim/v2</span>
+                    </div>
+<div class="iam-code"><span class="a">POST</span> /scim/v2/Users
+Authorization: Bearer <span class="cm">&lt;SCIM token&gt;</span>
+{ <span class="s">"userName"</span>: <span class="s">"alice"</span>, <span class="s">"active"</span>: <span class="k">true</span>,
+  <span class="s">"emails"</span>: [{ <span class="s">"value"</span>: <span class="s">"alice@acme.com"</span> }] }
+<span class="cm"># 201 · {{'iam.scim.c1'|i18n}}</span>
+
+<span class="a">PATCH</span> /scim/v2/Users/42
+{ <span class="s">"op"</span>: <span class="s">"replace"</span>, <span class="s">"path"</span>: <span class="s">"active"</span>, <span class="s">"value"</span>: <span class="k">false</span> }
+<span class="cm"># {{'iam.scim.c2'|i18n}}</span>
+
+<span class="a">PATCH</span> /scim/v2/Groups/7   <span class="cm"># {{'iam.scim.c3'|i18n}}</span></div>
+                </div>
+                <div class="iam-pt" style="margin-top:8px"><span>👥</span>
+                    <div><b>{{'iam.scim.p1.t'|i18n}}</b>{{'iam.scim.p1.p'|i18n}}</div>
+                </div>
+                <div class="iam-pt"><span>🗑️</span>
+                    <div><b>{{'iam.scim.p2.t'|i18n}}</b>{{'iam.scim.p2.p'|i18n}}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- §6 MODEL CONFIG -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag">Model Config</span>
+            <h2 class="h2">{{'iam.model.title'|i18n}}</h2>
+            <p class="sub" style="max-width:620px;margin:0 auto">{{'iam.model.subtitle'|i18n}}</p>
+        </div>
+        <!-- field permissions -->
+        <div class="r iam-split rev iam-reveal">
+            <div style="padding:40px 36px;display:flex;align-items:center">
+                <div class="iam-win" style="width:100%">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Model Config → Field Permissions</span>
+                        <span class="iam-win-chip">ROLE × FIELD × SCENE</span>
+                    </div>
+                    <img class="iam-shot" src="images/iam/field-permission.png" loading="lazy"
+                         alt="Erupt IAM field permission matrix">
+                </div>
+            </div>
+            <div style="padding:36px">
+                <span class="iam-lab">Field Permissions</span>
+                <h3 class="h3">{{'iam.fp.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px;margin-bottom:14px">{{'iam.fp.p'|i18n}}</p>
+                <div style="margin-bottom:6px"><span class="iam-chip" ng-repeat="s in scenes">{{s}}</span></div>
+                <div class="iam-lv" ng-repeat="l in levels">
+                    <span class="iam-st" ng-class="l.color">{{l.name}}</span><span>{{l.desc}}</span>
+                </div>
+                <div class="iam-note">{{'iam.fp.merge'|i18n}}</div>
+            </div>
+        </div>
+        <!-- data permissions -->
+        <div class="r iam-split iam-reveal">
+            <div style="padding:36px">
+                <span class="iam-lab">Data Permissions</span>
+                <h3 class="h3">{{'iam.dp.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px;margin-bottom:12px">{{'iam.dp.p'|i18n}}</p>
+                <div class="iam-scope" ng-repeat="s in scopes"><span>0{{$index+1}}</span>{{s}}</div>
+                <div class="iam-note">{{'iam.dp.merge'|i18n}}</div>
+            </div>
+            <div style="padding:40px 36px;display:flex;align-items:center">
+                <div class="iam-win" style="width:100%">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Model Config → Data Permissions</span>
+                        <span class="iam-win-chip">ROW SCOPE</span>
+                    </div>
+                    <img class="iam-shot" src="images/iam/data-permission.png" loading="lazy"
+                         alt="Erupt IAM data permissions">
+                </div>
+            </div>
+        </div>
+        <!-- added fields -->
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb">
+                <div class="iam-win">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">Customer.java</span>
+                    </div>
+<div class="iam-code"><span class="a">@EruptExtensible</span>   <span class="cm">// {{'iam.ext.code.c1'|i18n}}</span>
+<span class="a">@Erupt</span>(name = <span class="s">"Customer"</span>)
+<span class="a">@Table</span>(name = <span class="s">"t_customer"</span>)
+<span class="a">@Entity</span>
+<span class="k">public class</span> Customer <span class="k">extends</span> BaseModel {
+    <span class="cm">// {{'iam.ext.code.c2'|i18n}}</span>
+}
+
+<span class="cm">-- {{'iam.ext.code.c3'|i18n}}</span>
+<span class="k">ALTER TABLE</span> t_customer <span class="k">ADD</span> x_1 ...</div>
+                </div>
+            </div>
+            <div class="c no-bb">
+                <span class="iam-lab">Added Fields</span>
+                <h3 class="h3">{{'iam.ext.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px;margin-bottom:6px">{{'iam.ext.p'|i18n}}</p>
+                <div class="iam-pt"><span>➕</span><div><b>{{'iam.ext.p1.t'|i18n}}</b>{{'iam.ext.p1.p'|i18n}}</div></div>
+                <div class="iam-pt"><span>🧩</span><div><b>{{'iam.ext.p2.t'|i18n}}</b>{{'iam.ext.p2.p'|i18n}}</div></div>
+                <div class="iam-pt"><span>🛰️</span><div><b>{{'iam.ext.p3.t'|i18n}}</b>{{'iam.ext.p3.p'|i18n}}</div></div>
+            </div>
+        </div>
+
+        <!-- §7 ACCESS INSPECTOR -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-y">Access Inspector</span>
+            <h2 class="h2">{{'iam.ins.title'|i18n}}</h2>
+            <p class="sub" style="max-width:620px;margin:0 auto">{{'iam.ins.subtitle'|i18n}}</p>
+        </div>
+        <div class="r iam-reveal" style="padding:40px">
+            <div class="iam-win">
+                <div class="iam-win-bar">
+                    <div class="iam-dot" style="background:#ff5f56"></div>
+                    <div class="iam-dot" style="background:#ffbd2e"></div>
+                    <div class="iam-dot" style="background:#27c93f"></div>
+                    <span class="iam-win-title">Identity &amp; Access → Access Inspector</span>
+                    <span class="iam-win-chip">BY USER · BY MENU</span>
+                </div>
+                <img class="iam-shot" src="images/iam/access-inspector.png" loading="lazy"
+                     alt="Erupt IAM Access Inspector">
+            </div>
+        </div>
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb">
+                <h3 class="h3">👤 {{'iam.ins.user.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px">{{'iam.ins.user.p'|i18n}}</p>
+            </div>
+            <div class="c no-bb">
+                <h3 class="h3">📋 {{'iam.ins.menu.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px">{{'iam.ins.menu.p'|i18n}}</p>
+            </div>
+        </div>
+
+        <!-- §8 DELEGATED ADMIN + ROW CONDITIONS -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-g">Least Privilege</span>
+            <h2 class="h2">{{'iam.lp.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.lp.subtitle'|i18n}}</p>
+        </div>
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb">
+                <span class="iam-lab">Delegated Admin</span>
+                <h3 class="h3">{{'iam.da.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px">{{'iam.da.p'|i18n}}</p>
+                <div class="iam-rule">
+                    <div class="iam-rule-row"><span>{{'iam.da.role'|i18n}}</span><span><b>{{'iam.da.role.v'|i18n}}</b></span></div>
+                    <div class="iam-rule-row"><span>{{'iam.da.users'|i18n}}</span><span>{{'iam.da.users.v'|i18n}}</span></div>
+                    <div class="iam-rule-row"><span>{{'iam.da.roles'|i18n}}</span><span>{{'iam.da.roles.v'|i18n}}</span></div>
+                </div>
+                <div class="iam-note">{{'iam.da.note'|i18n}}</div>
+            </div>
+            <div class="c no-bb">
+                <span class="iam-lab">Row Conditions</span>
+                <h3 class="h3">{{'iam.rc.t'|i18n}}</h3>
+                <p class="sub" style="font-size:13px">{{'iam.rc.p'|i18n}}</p>
+                <div class="iam-rule">
+                    <div class="iam-rule-row"><span>{{'iam.rc.scope'|i18n}}</span><span><b>{{'iam.rc.scope.v'|i18n}}</b></span></div>
+                    <div class="iam-rule-row"><span>{{'iam.rc.cond'|i18n}}</span><span>{{'iam.rc.cond.v'|i18n}}</span></div>
+                    <div class="iam-rule-row"><span>{{'iam.rc.expr'|i18n}}</span><span><code>amount &gt; 100 or region in ('A', 'B')</code></span></div>
+                </div>
+                <div class="iam-note">{{'iam.rc.note'|i18n}}</div>
+            </div>
+        </div>
+
+        <!-- §9 HOW IT WORKS -->
+        <div class="r g-bg ticks" style="padding:48px 40px;text-align:center">
+            <span class="tag tag-v">How it works</span>
+            <h2 class="h2">{{'iam.how.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.how.subtitle'|i18n}}</p>
+        </div>
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb">
+                <div class="iam-win">
+                    <div class="iam-win-bar">
+                        <div class="iam-dot" style="background:#ff5f56"></div>
+                        <div class="iam-dot" style="background:#ffbd2e"></div>
+                        <div class="iam-dot" style="background:#27c93f"></div>
+                        <span class="iam-win-title">pom.xml</span>
+                    </div>
+<div class="iam-code">&lt;<span class="k">dependency</span>&gt;
+  &lt;<span class="k">groupId</span>&gt;<span class="s">xyz.erupt</span>&lt;/<span class="k">groupId</span>&gt;
+  &lt;<span class="k">artifactId</span>&gt;<span class="s">erupt-iam</span>&lt;/<span class="k">artifactId</span>&gt;
+  &lt;<span class="k">version</span>&gt;<span class="s">2.5.0</span>&lt;/<span class="k">version</span>&gt;
+&lt;/<span class="k">dependency</span>&gt;</div>
+                </div>
+                <div class="iam-pt" style="margin-top:10px"><span>🔌</span><div><b>{{'iam.how.p1.t'|i18n}}</b>{{'iam.how.p1.p'|i18n}}</div></div>
+                <div class="iam-pt"><span>🤖</span><div><b>{{'iam.how.p2.t'|i18n}}</b>{{'iam.how.p2.p'|i18n}}</div></div>
+            </div>
+            <div class="c no-bb">
+                <span class="iam-lab">xyz.erupt.upms.spi.LoginPolicy</span>
+                <div class="iam-lv" ng-repeat="h in hooks" style="grid-template-columns:170px minmax(0,1fr)">
+                    <span class="iam-st k">{{h.name}}()</span><span>{{h.desc}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- §10 CTA -->
+        <div class="r g-bg ticks only-before" style="padding:48px 40px;text-align:center">
+            <span class="tag">PRO</span>
+            <h2 class="h2">{{'iam.cta.title'|i18n}}</h2>
+            <p class="sub" style="max-width:600px;margin:0 auto">{{'iam.cta.subtitle'|i18n}}</p>
+        </div>
+        <div class="g2 r iam-reveal">
+            <div class="c no-bb" style="padding:48px 40px">
+                <h3 class="h3" style="font-size:20px;font-weight:800">{{'iam.cta.box'|i18n}}</h3>
+                <p class="sub" style="margin-bottom:24px">{{'iam.cta.box.p'|i18n}}</p>
+                <div style="display:flex;gap:16px;flex-wrap:wrap">
+                    <a class="wbtn wbtn-o" href="#!/pro">{{'pro.btn.pricing'|i18n}}</a>
+                    <a class="wbtn" href="#!/about">{{'pro.hero.btn.contact'|i18n}}</a>
+                    <a class="wbtn"
+                       ng-href="https://docs.erupt.xyz/{{currentLang.substring(0,2)}}/modules/pro/erupt-iam/"
+                       target="_blank">{{'iam.btn.doc'|i18n}}</a>
+                </div>
+            </div>
+            <div class="c no-bb" style="padding:40px">
+                <div class="iam-pt"><span>📦</span><div><b>{{'iam.cta.p1.t'|i18n}}</b>{{'iam.cta.p1.p'|i18n}}</div></div>
+                <div class="iam-pt"><span>♾️</span><div><b>{{'iam.cta.p2.t'|i18n}}</b>{{'iam.cta.p2.p'|i18n}}</div></div>
+                <div class="iam-pt"><span>🚫</span><div><b>{{'iam.cta.p3.t'|i18n}}</b>{{'iam.cta.p3.p'|i18n}}</div></div>
+            </div>
+        </div>
+        <div class="ticks"></div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, {threshold: 0.05});
+        document.querySelectorAll('.iam-reveal').forEach(function (n) {
+            io.observe(n);
+        });
+    })();
+</script>

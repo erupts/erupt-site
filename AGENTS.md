@@ -49,7 +49,7 @@ Routes are hash-based (`#!/path`) defined in `app.js`; unknown paths redirect to
 `page/<name>/<name>.html`, except `/` → `page/home.html`:
 
 `/flow`, `/cloud`, `/data`, `/architecture`, `/contrast`, `/ai`, `/ai-canvas`, `/ai-claw`, `/ai-dev`, `/ai-staff`,
-`/ai-rag`, `/ai-decision`, `/tenant`, `/atlas`, `/config`, `/designer`, `/sdk`, `/sso`, `/cube`, `/pro`, `/about`.
+`/ai-rag`, `/ai-decision`, `/tenant`, `/iam`, `/atlas`, `/config`, `/designer`, `/sdk`, `/sso`, `/cube`, `/pro`, `/about`.
 
 Adding a page takes four places:
 

@@ -46,6 +46,7 @@ On the JVM a node is not tied to Spring: the same `@Erupt` class runs on Spring 
 - [Atlas](https://www.erupt.xyz/#!/atlas): a graph of the models registered at run time and the relations between them
 - [Form Designer](https://www.erupt.xyz/#!/designer): design a model visually and publish it without writing code
 - [SSO Login](https://www.erupt.xyz/#!/sso): sign-in through OIDC and OAuth2 identity providers
+- [Page Feedback](https://docs.erupt.xyz/en/modules/erupt-feedback): users pick a button, column, field or form panel on any admin page and write what is wrong; the feedback carries the model, field, view and record, and handlers assign, track and reply to it (open source, since Erupt 2.5.0)
 
 ## AI
 
@@ -59,9 +60,10 @@ On the JVM a node is not tied to Spring: the same `@Erupt` class runs on Spring 
 
 ## Commercial modules
 
-- [Erupt Flow](https://www.erupt.xyz/#!/flow): a workflow and approval engine
-- [Cube Semantic](https://www.erupt.xyz/#!/cube): semantic modelling and analytics
+- [Erupt Flow](https://www.erupt.xyz/#!/flow): a workflow and approval engine; since 2.5.0 a table's add, edit and delete can also take effect only once approved, and a flow can be simulated before it is published
+- [Cube Semantic](https://www.erupt.xyz/#!/cube): semantic modelling and analytics, shown on grid dashboards or, since 2.5.0, on free-placed data screens for wall displays
 - [SaaS Multi-tenant](https://www.erupt.xyz/#!/tenant): shared pages with data isolated per tenant
+- [Erupt IAM](https://www.erupt.xyz/#!/iam): identity and access management on top of the built-in user and role module (since Erupt 2.5.0): password policy, login risk control, enforced MFA, passkeys (WebAuthn), LDAP / Active Directory / DingTalk / WeCom / Feishu directory sync, a SCIM 2.0 server, field and row permissions per role (rows narrowed further by field conditions), fields added to models at run time, an access inspector and delegated admins
 - [Pro modules](https://www.erupt.xyz/#!/pro): licensing for the commercial modules
 
 ## Optional
